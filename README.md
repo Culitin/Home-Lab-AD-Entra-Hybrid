@@ -109,7 +109,208 @@ USER1 appears correctly in Microsoft Entra → Devices
 ![Hybrid Join Success](screenshots/HybridJoin-Success.png)
 
 
+---
+<br>
+
+## Phase 6 – Multi-Factor Authentication (MFA) & Passwordless Authentication
+
+### Objectives
+
+- Configure Authentication Methods Policy
+- Configure Temporary Access Pass (TAP)
+- Register Microsoft Authenticator
+- Enable Registration Campaign
+- Enable Passwordless Phone Sign-in
+- Validate Passwordless Authentication
+
+<br>
+
+### Authentication Methods Policy
+
+Configured authentication methods:
+
+| Method | Status |
+|----------|----------|
+| Microsoft Authenticator | Enabled |
+| Temporary Access Pass (TAP) | Enabled |
+| Passkey (FIDO2) | Enabled |
+| Software OATH | Enabled |
+| SMS | Disabled |
+| Voice Call | Disabled |
+
+<br>
+
+**Evidence:**  
+
+### Authentication Methods Policy
+
+**Authentication Methods Policies**
+
+![Authentication Methods Policies](screenshots/AuthenticationMethods-Policies.png)
+
+**Microsoft Authenticator Policy**
+
+![Microsoft Authenticator Policy](screenshots/MicrosoftAuthenticator-Policy.png)
+
+**Microsoft Authenticator Advanced Settings**
+
+![Microsoft Authenticator Advanced Settings](screenshots/MicrosoftAuthenticator-AdvancedSettings.png)
+<br>
+
+### Temporary Access Pass (TAP)
+
+Configured TAP policy:
+
+- One-time use enabled
+- Length: 8 characters
+- Default lifetime: 1 hour
+- Minimum lifetime: 1 hour
+- Maximum lifetime: 8 hours
+
+A Temporary Access Pass was successfully generated for the test user account and used as a bootstrap authentication method.
+
+<br>
+
+**Evidence:**  
+
+### Temporary Access Pass (TAP)
+
+**Temporary Access Pass Policy**
+
+![Temporary Access Pass Policy](screenshots/TemporaryAccessPass-Policy.png)
+
+**Temporary Access Pass Configuration**
+
+![Temporary Access Pass Configuration](screenshots/TemporaryAccessPass-Configuration.png)
+
+**Temporary Access Pass Created**
+
+![Temporary Access Pass Created](screenshots/TemporaryAccessPass-Created.png)
+
+**Temporary Access Pass Authentication Request**
+
+![Temporary Access Pass Authentication Request](screenshots/tap%20requested.png)
+
+<br>
+
+### Microsoft Authenticator Registration
+
+Microsoft Authenticator was successfully registered on:
+
+```text
+motorolamoto g15
+```
+
+Default authentication method automatically changed to:
+
+```text
+Microsoft Authenticator notification
+```
+
+<br>
+
+**Evidence:**  
+
+### Microsoft Authenticator Registration
+
+**Microsoft Authenticator Successfully Registered**
+
+![Microsoft Authenticator Registered](screenshots/MicrosoftAuthenticator-Registered.png)
+
+### Registration Campaign
+
+Registration campaign configured with:
+
+```text
+State: Enabled
+Authentication Method: Microsoft Authenticator
+Included Users: All users
+Excluded Users: None
+```
+
+<br>
+
+**Evidence:**  
+
+**Registration Campaign Configuration**
+
+![Registration Campaign Configuration](screenshots/RegistrationCampaign-Configured.png)
+
+<br>
+
+### Passwordless Authentication
+
+Passwordless Phone Sign-in enabled for:
+
+```text
+[Redacted].onmicrosoft.com
+```
+
+Verification completed successfully:
+
+- MFA Capable = Yes
+- Passwordless Capable = Yes
+- Default MFA Method = Microsoft Authenticator
+
+<br>
+
+**Evidence:**  
+
+**Passwordless Authentication Capability**
+
+![Passwordless Authentication Capability](screenshots/Passwordless-Capable.png)
+
+
+<br>
+
+### Validation
+
+A Passwordless Authentication test was performed from USER1.
+
+Result:
+
+- Username entered
+- Microsoft Authenticator Number Matching challenge received
+- No password required
+- Authentication completed through Microsoft Authenticator
+
+Passwordless sign-in validated successfully.
+
+<br>
+
+**Evidence:**  
+
+**Passwordless Authentication Validation**
+
+![Passwordless Authentication Validation](screenshots/Passwordless-Validation.png)
+
+<br>
+
+### Result
+
+✅ Microsoft Authenticator deployed
+
+✅ Temporary Access Pass configured
+
+✅ Registration Campaign enabled
+
+✅ Passwordless Phone Sign-in enabled
+
+✅ Number Matching enabled
+
+✅ Multi-Factor Authentication validated
+
+✅ Passwordless Authentication validated
+
+<br>
+
+---
+
+<br>
+
 # 🚀 TODO Roadmap
+
+<br>
 
 ## Completed ✅
 
@@ -123,19 +324,25 @@ USER1 appears correctly in Microsoft Entra → Devices
 - [x] Configure Password Hash Synchronization (PHS)
 - [x] Configure Hybrid Microsoft Entra Join
 - [x] Register Windows 11 Hybrid Joined Device
+- [x] Configure Authentication Methods Policy
+- [x] Configure Temporary Access Pass (TAP)
+- [x] Register Microsoft Authenticator
+- [x] Configure Registration Campaign
+- [x] Enable Passwordless Authentication
+- [x] Validate MFA and Passwordless Authentication
 
-## In Progress 🔄
+<br>
 
-- [ ] Multi-Factor Authentication (MFA)
-- [ ] Authentication Methods
-- [ ] Microsoft Authenticator Registration
-- [ ] Temporary Access Pass (TAP)
+## Next Phase 🎯
+
+- [ ] Conditional Access Policies
+
+<br>
 
 ## Planned 📋
 
 ### Identity & Access Management
 
-- [ ] Conditional Access Policies
 - [ ] Self-Service Password Reset (SSPR)
 - [ ] Password Writeback
 - [ ] Group-Based Administration
@@ -178,3 +385,6 @@ USER1 appears correctly in Microsoft Entra → Devices
 - [ ] SV1 Decommission
 - [ ] Microsoft Entra Cloud Sync
 - [ ] Single Windows Server 2022 Domain Controller
+
+<br>
+
