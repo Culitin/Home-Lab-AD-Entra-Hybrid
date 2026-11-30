@@ -28,6 +28,8 @@
                    USER1 (Windows 11)
                       Domain Joined
                       Hybrid Joined
+                   Microsoft Authenticator
+                    Passwordless Enabled
                       
 Fully functional hybrid identity lab.
 
