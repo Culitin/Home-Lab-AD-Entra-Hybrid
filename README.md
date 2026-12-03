@@ -421,7 +421,7 @@ Tested user sign-ins to verify expected MFA prompts and device compliance requir
 <br>
 
 ## Next Phase 🎯
-Identity Governance & Access Management
+Phase 8 - Self Service Password Reset (SSPR)
 
 <br>
 
