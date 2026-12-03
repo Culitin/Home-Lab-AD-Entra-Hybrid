@@ -47,7 +47,9 @@ Fully functional hybrid identity lab.
 
 ---
 
-## Phase 1 – Active Directory + DNS
+<details>
+<summary><strong>Phase 1 – Active Directory + DNS</strong></summary>
+
 - AD DS installed
 - DNS configured
 - Client joined to domain
@@ -56,7 +58,11 @@ Fully functional hybrid identity lab.
 ![Domain Controllers](screenshots/Domain-Controllers.png)
 ---
 
-## Phase 2 – Replication + FSMO
+</details>
+
+<details>
+<summary><strong>Phase 2 – Replication + FSMO</strong></summary>
+
 - `dcdiag /q` clean
 - `repadmin /replsummary` clean
 - FSMO roles verified
@@ -67,7 +73,11 @@ Fully functional hybrid identity lab.
 
 ---
 
-## Phase 3 – UPN + Tenant
+</details>
+
+<details>
+<summary><strong>Phase 3 – UPN + Tenant</strong></summary>
+
 - All UPNs changed from `.local` to `.com`
 - Tenant and Global Admin validated
 
@@ -76,7 +86,11 @@ Fully functional hybrid identity lab.
 
 ---
 
-## Phase 4 – Microsoft Entra Connect
+</details>
+
+<details>
+<summary><strong>Phase 4 – Microsoft Entra Connect</strong></summary>
+
 - Method: Password Hash Synchronization (PHS)
 - Source anchor: Azure managed
 - All users synchronized successfully
@@ -88,7 +102,10 @@ Fully functional hybrid identity lab.
 
 ---
 
-## Phase 5 – Hybrid Microsoft Entra Join
+</details>
+
+<details>
+<summary><strong>Phase 5 – Hybrid Microsoft Entra Join</strong></summary>
 
 ### Problem found
 USER1 was in `OU=Workstations`, but that OU was **not** included in Entra Connect scope.  
@@ -114,7 +131,10 @@ USER1 appears correctly in Microsoft Entra → Devices
 ---
 <br>
 
-## Phase 6 – Multi-Factor Authentication (MFA) & Passwordless Authentication
+</details>
+
+<details>
+<summary><strong>Phase 6 – Multi-Factor Authentication (MFA) & Passwordless Authentication</strong></summary>
 
 ### Objectives
 
@@ -306,7 +326,10 @@ Passwordless sign-in validated successfully.
 
 <br>
 
-# Phase 7 - Conditional Access Policies
+</details>
+
+<details>
+<summary><strong>Phase 7 – Conditional Access Policies</strong></summary>
 
 ## Objectives
 
@@ -394,6 +417,8 @@ Tested user sign-ins to verify expected MFA prompts and device compliance requir
 
 <br>
 
+</details>
+
 # 🚀 TODO Roadmap
 
 <br>
@@ -466,4 +491,3 @@ Phase 8 - Self Service Password Reset (SSPR)
 - [ ] Single Windows Server 2022 Domain Controller
 
 <br>
-
