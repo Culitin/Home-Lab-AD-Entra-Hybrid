@@ -306,7 +306,91 @@ Passwordless sign-in validated successfully.
 
 <br>
 
+# Phase 7 - Conditional Access Policies
+
+## Objectives
+
+Implement and validate Microsoft Entra ID Conditional Access policies to strengthen identity protection, enforce multi-factor authentication (MFA), block legacy authentication protocols, and ensure secure access from trusted devices.
+
 ---
+
+## Implemented Policies
+
+### Policy 1 - Require MFA for All Users
+
+Configured a Conditional Access policy requiring multi-factor authentication for all user sign-ins using modern authentication protocols.
+
+![Require MFA for All Users](screenshots/conditional-access-mfa-enforced.png)
+
+---
+
+### Policy 2 - Block Legacy Authentication
+
+Created a policy to block legacy authentication protocols that do not support modern security controls such as MFA.
+
+![Block Legacy Authentication](screenshots/block-legacy-authentication.png)
+
+---
+
+### Policy 3 - Require MFA for Administrative Roles
+
+Configured a dedicated Conditional Access policy requiring MFA for privileged administrative accounts.
+
+![Administrative MFA Policy](screenshots/Conditional%20Access%20Admin%20MFA%20Policy.png)
+
+---
+
+### Policy 4 - Require Hybrid Joined Device
+
+Implemented device-based access controls requiring Microsoft Entra Hybrid Joined devices for selected resources.
+
+![Hybrid Device Requirement](screenshots/Conditional%20Access%20Hybrid%20Device%20Requirement.png)
+
+---
+
+## Additional Configuration
+
+### Disable Security Defaults
+
+Disabled Security Defaults before implementing custom Conditional Access policies.
+
+![Security Defaults Disabled](screenshots/security-defaults-disabled.png)
+
+### Break Glass Account
+
+Created an emergency access (Break Glass) account to ensure administrative access during Conditional Access or MFA outages.
+
+![Break Glass Account](screenshots/break-glass-account-created.png)
+
+---
+
+## Validation
+
+### Verified Policy Assignment
+
+Confirmed all Conditional Access policies were assigned to the intended users, groups, and administrative roles.
+
+### Verified Report-Only Results
+
+Validated policy behavior using Report-only mode before enforcement.
+
+### Verified Conditional Access Evaluation
+
+Reviewed sign-in logs and Conditional Access results to confirm policy evaluation and application.
+
+### Verified Successful User Sign-In
+
+Tested user sign-ins to verify expected MFA prompts and device compliance requirements.
+
+---
+
+## Results
+
+- All modern authentication requests are evaluated through Conditional Access.
+- Legacy authentication is blocked.
+- Privileged accounts are protected with MFA.
+- Hybrid identity and device-based access controls are validated.
+- Emergency administrative access is available through a Break Glass account.
 
 <br>
 
@@ -332,24 +416,17 @@ Passwordless sign-in validated successfully.
 - [x] Configure Registration Campaign
 - [x] Enable Passwordless Authentication
 - [x] Validate MFA and Passwordless Authentication
+- [x] Conditional Access Policies
 
 <br>
 
 ## Next Phase 🎯
-
-- [ ] Conditional Access Policies
+Identity Governance & Access Management
 
 <br>
 
 ## Planned 📋
 
-### Identity & Access Management
-
-- [ ] Self-Service Password Reset (SSPR)
-- [ ] Password Writeback
-- [ ] Group-Based Administration
-- [ ] Role-Based Access Control (RBAC)
-- [ ] OU Filtering
 
 ### Endpoint Management
 
