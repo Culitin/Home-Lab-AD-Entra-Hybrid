@@ -701,7 +701,6 @@ After remediation, Password Writeback functioned successfully.
 </details>
 
 
-# 🚀 TODO Roadmap
 
 <br>
 
@@ -728,6 +727,10 @@ After remediation, Password Writeback functioned successfully.
 - [x] Configure Password Writeback
 - [x] Validate On-Premises Password Writeback
 - [x] Verify SSPR Audit Logs
+
+<br>
+
+# 🚀 TODO Roadmap
 
 <br>
 
