@@ -415,9 +415,291 @@ Tested user sign-ins to verify expected MFA prompts and device compliance requir
 - Hybrid identity and device-based access controls are validated.
 - Emergency administrative access is available through a Break Glass account.
 
+ </details>
+
+<details>
+<summary><strong>Phase 8 - Self Service Password Reset (SSPR)</strong></summary>
+
+# Implementation Steps
+
+## Step 1 - Verify Entra Connect Health
+
+Validated Microsoft Entra Connect synchronization health.
+
+### PowerShell
+
+```powershell
+Get-ADSyncScheduler
+```
+
+### Result
+
+- SyncCycleEnabled = True
+
+### Screenshot
+
+![Entra Connect Healthy](screenshots/Entra-Connect-Healthy.png)
+
+---
+
+## Step 2 - Open Microsoft Entra Connect
+
+Opened Microsoft Entra Connect and launched the configuration wizard.
+
+### Screenshot
+
+![Entra Connect Configure](screenshots/Entra-Connect-Configure.png)
+
+---
+
+## Step 3 - Enable Password Writeback
+
+Enabled Password Writeback in Microsoft Entra Connect.
+
+### Configuration
+
+- Password Hash Synchronization
+- Password Writeback
+
+### Screenshot
+
+![Password Writeback Enabled](screenshots/Password-Writeback-Enabled.png)
+
+---
+
+## Step 4 - Configure Authentication Methods
+
+Configured authentication methods required for Self-Service Password Reset.
+
+### Enabled Methods
+
+- Microsoft Authenticator
+- Temporary Access Pass
+
+### Screenshot
+
+![Authentication Methods](screenshots/Authentication-Methods.png)
+
+---
+
+## Step 5 - Enable Self-Service Password Reset
+
+Configured SSPR for users.
+
+### Screenshot
+
+![SSPR Enabled](screenshots/SSPR-Enabled.png)
+
+---
+
+## Step 6 - Configure SSPR Methods
+
+Configured password reset requirements.
+
+### Settings
+
+- Two authentication methods required
+- Security Questions disabled
+
+### Screenshot
+
+![SSPR Methods](screenshots/SSPR-Methods.png.png)
+
+---
+
+## Step 7 - Register User Security Information
+
+Registered authentication methods for the synchronized user account.
+
+### Registered Methods
+
+- Microsoft Authenticator
+- Mobile Phone
+
+### Screenshot
+
+![User Security Information](screenshots/User-Security-Info.png)
+
+---
+
+## Step 8 - Run Delta Synchronization
+
+Forced synchronization between Active Directory and Microsoft Entra ID.
+
+### PowerShell
+
+```powershell
+Start-ADSyncSyncCycle -PolicyType Delta
+```
+
+### Result
+
+- Success
+
+### Screenshot
+
+![Delta Sync Success](screenshots/Delta-Sync-Success.png)
+
+---
+
+## Step 9 - Verify SSPR Workflow
+
+Validated that the user successfully entered the Self-Service Password Reset process.
+
+### Screenshot
+
+![SSPR Verification Step](screenshots/SSPR-Verification-Step.png)
+
+---
+
+## Step 10 - Complete Password Reset
+
+Successfully completed the reset process through Microsoft Entra ID.
+
+### Result
+
+- Password successfully reset
+
+### Screenshot
+
+![SSPR Success](screenshots/SSPR-Success.png)
+
+---
+
+## Step 11 - Validate Password Writeback
+
+Verified that the password reset performed in Microsoft Entra ID was written back to the on-premises Active Directory account.
+
+### Validation
+
+- Password accepted by Microsoft 365
+- Password accepted by Microsoft Entra ID
+- Password accepted by Windows sign-in
+
+### Screenshot
+
+![Password Writeback Validated](screenshots/Password-Writeback-Validated.png)
+
+---
+
+## Step 12 - Review Audit Logs
+
+Reviewed Microsoft Entra Audit Logs and confirmed that the Self-Service Password Reset activity was successfully recorded.
+
+### Verification
+
+- Self-service password reset flow activity progress
+- Status: Success
+- User successfully reset password
+
+### Screenshot
+
+![Audit Logs Password Reset](screenshots/Audit-Logs-Password-Reset.png)
+
+---
+
+## Step 13 - Final Replication Health Check
+
+Validated Active Directory replication health.
+
+### PowerShell
+
+```powershell
+repadmin /replsummary
+```
+
+### Result
+
+- No replication failures detected
+
+### Screenshot
+
+![Replication Healthy](screenshots/Replication-Healthy.png)
+
+---
+
+# Troubleshooting
+
+## Issue 1: SSPR_0011
+
+### Error
+
+```text
+Your organization hasn't set up a password reset policy
+```
+
+### Resolution
+
+- Assigned Microsoft 365 E5 license
+- Verified authentication methods
+- Confirmed SSPR configuration
+
+---
+
+## Issue 2: SSPR_0029
+
+### Error
+
+```text
+Your organization hasn't properly set up the on-premises configuration for password reset
+```
+
+### Root Cause
+
+The user account retained residual administrative protection:
+
+- adminCount = 1
+- ACL inheritance disabled
+
+### Resolution
+
+```powershell
+Set-ADUser [Redacted] -Clear adminCount
+```
+
+- Removed administrative group membership
+- Restored ACL inheritance
+- Verified MSOL account permissions
+- Executed Delta Synchronization
+
+After remediation, Password Writeback functioned successfully.
+
+---
+
+# Results
+
+✅ Active Directory synchronized with Microsoft Entra ID
+
+✅ Password Hash Synchronization configured
+
+✅ Password Writeback configured and validated
+
+✅ Self-Service Password Reset fully operational
+
+✅ Audit Logs successfully recorded reset activity
+
+✅ Active Directory replication healthy
+
+✅ Hybrid identity workflow successfully validated
+
+---
+
+# Key Technologies
+
+- Active Directory Domain Services
+- Microsoft Entra ID
+- Microsoft Entra Connect Sync
+- Password Hash Synchronization
+- Password Writeback
+- Self-Service Password Reset (SSPR)
+- Microsoft Authenticator
+- Microsoft 365 E5
+- PowerShell
+
 <br>
 
 </details>
+
 
 # 🚀 TODO Roadmap
 
@@ -442,16 +724,14 @@ Tested user sign-ins to verify expected MFA prompts and device compliance requir
 - [x] Enable Passwordless Authentication
 - [x] Validate MFA and Passwordless Authentication
 - [x] Conditional Access Policies
+- [x] Configure Self-Service Password Reset (SSPR)
+- [x] Configure Password Writeback
+- [x] Validate On-Premises Password Writeback
+- [x] Verify SSPR Audit Logs
 
 <br>
 
 ## Next Phase 🎯
-Phase 8 - Self Service Password Reset (SSPR)
-
-<br>
-
-## Planned 📋
-
 
 ### Endpoint Management
 
@@ -461,6 +741,11 @@ Phase 8 - Self Service Password Reset (SSPR)
 - [ ] Device Management
 - [ ] Windows LAPS
 - [ ] Group Policy Objects (GPO)
+
+<br>
+
+## Planned 📋
+
 
 ### Infrastructure Services
 
