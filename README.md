@@ -699,7 +699,149 @@ After remediation, Password Writeback functioned successfully.
 
 </details>
 
+<details>
+<summary><strong># Phase 09 - Configure OU-Based Synchronization Scope</strong></summary>
 
+
+## Objective
+
+Configure Microsoft Entra Connect to synchronize only a dedicated Organizational Unit (OU) structure. This limits synchronization to required users and groups while excluding unnecessary Active Directory objects.
+
+---
+
+## Step 1: Review Current Synchronization Scope
+
+On **VS2**, Microsoft Entra Connect was opened and the current synchronization scope was reviewed through the **Domain and OU Filtering** configuration page.
+
+### Evidence
+
+#### Current Synchronization Scope
+
+![DomainAndOUFiltering](screenshots/DomainAndOUFiltering.png)
+
+---
+
+## Step 2: Create Dedicated Synchronization OUs
+
+A dedicated synchronization structure was created in Active Directory Users and Computers.
+
+### OU Structure
+
+```text
+MERCEDESRAINIER
+└── CloudSync
+    ├── Users
+    └── Groups
+```
+
+### Evidence
+
+#### CloudSync OU Structure
+
+![CloudSyncOUStructure](screenshots/CloudSyncOUStructure.png)
+
+---
+
+## Step 3: Move Required Objects
+
+Only objects required for synchronization were moved into the new synchronization scope.
+
+### Moved Objects
+
+- Test users
+- Lab administrator accounts
+- Groups required for later phases
+
+### Excluded Objects
+
+- Domain Controllers
+- Service Accounts
+- Server Objects
+
+### Evidence
+
+#### Users Moved to Synchronization Scope
+
+![CloudSyncUsers](screenshots/CloudSyncUsers.png)
+
+#### Groups Moved to Synchronization Scope
+
+![CloudSyncGroups](screenshots/CloudSyncGroups.png)
+
+---
+
+## Step 4: Configure OU Filtering
+
+Microsoft Entra Connect was reconfigured to synchronize only the dedicated CloudSync OU.
+
+### Selected OUs
+
+```text
+CloudSync
+├── Users
+└── Groups
+```
+
+All other OUs were excluded from synchronization.
+
+### Evidence
+
+#### OU Filtering Configuration
+
+![CloudSyncOUFiltering](screenshots/CloudSyncOUFiltering.png)
+
+#### Configuration Successfully Applied
+
+![OUFilteringApplied](screenshots/OUFilteringApplied.png)
+
+---
+
+## Step 5: Run Synchronization
+
+A synchronization cycle was executed to apply the new OU filtering configuration and update Microsoft Entra ID.
+
+---
+
+## Step 6: Verify Synchronization in Microsoft Entra Admin Center
+
+Verification was performed to confirm:
+
+- Users remain synchronized
+- Groups remain synchronized
+- Excluded OUs are no longer synchronized
+- No synchronization errors exist
+
+### Evidence
+
+#### Synchronized Users
+
+![SyncedUsers](screenshots/SyncedUsers.png)
+
+#### Synchronized Groups
+
+![SyncedGroups](screenshots/SyncedGroups.png)
+
+#### Synchronization Health
+
+![SynchronizationHealth](screenshots/SynchronizationHealth.png)
+
+---
+
+## Result
+
+The Microsoft Entra Connect synchronization scope was successfully reduced to a dedicated OU structure.
+
+Only objects located within the following scope are synchronized:
+
+```text
+CloudSync
+├── Users
+└── Groups
+```
+
+The synchronization service reports a healthy status with no active alerts, and synchronized users and groups are successfully present in Microsoft Entra ID.
+
+</details>
 
 <br>
 
@@ -726,6 +868,7 @@ After remediation, Password Writeback functioned successfully.
 - [x] Configure Password Writeback
 - [x] Validate On-Premises Password Writeback
 - [x] Verify SSPR Audit Logs
+- [x] Group Policy Objects (GPO) - Basic Active Directory and OU administration completed
 
 <br>
 
@@ -735,14 +878,13 @@ After remediation, Password Writeback functioned successfully.
 
 ## Next Phase 🎯
 
-### Endpoint Management
+Endpoint Management
 
-- [ ] Microsoft Intune Enrollment
-- [ ] Compliance Policies
-- [ ] Configuration Profiles
-- [ ] Device Management
-- [ ] Windows LAPS
-- [ ] Group Policy Objects (GPO)
+⏳ Microsoft Intune Enrollment
+⏳ Compliance Policies
+⏳ Configuration Profiles
+⏳ Device Management
+⏳ Windows LAPS
 
 <br>
 
