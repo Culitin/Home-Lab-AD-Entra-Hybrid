@@ -883,6 +883,7 @@ Phase 10 - Group Based Access
 ⏳ GG-IT-Admins, GG-HelpDesk, GG-AzureUsers
 ⏳ Synchronize groups through CloudSync\Groups
 ⏳ Group-based permissions and licensing
+⏳ Joiner / Mover / Leaver lifecycle
 
 <br>
 
@@ -894,9 +895,23 @@ Phase 10 - Group Based Access
 - [ ] Phase 14 - File and Print Services (FS01, PRN01)
 - [ ] Phase 15 - Certificate Services (CA01)
 - [ ] Phase 16 - Windows Admin Center
-- [ ] Phase 17 - Monitoring (PRTG / Zabbix / Grafana)
-- [ ] Phase 18 - Microsoft Defender, Identity Protection, PIM, Zero Trust
-- [ ] Phase 19 - FSMO Role Transfer
-- [ ] Phase 20 - SV1 Decommission, Entra Cloud Sync evaluation, single Windows Server 2022 DC
+- [ ] Phase 17 - Microsoft 365 Administration (Exchange Online, Teams, SharePoint, OneDrive)
+- [ ] Phase 18 - Azure Infrastructure (VNet, VM, Storage, RBAC, Policy, Monitor, Backup, Arc)
+- [ ] Phase 19 - Swiss Sniper Application on Azure
+- [ ] Phase 20 - Monitoring (PRTG / Zabbix / Grafana)
+- [ ] Phase 21 - Active Directory Hardening
+- [ ] Phase 22 - Microsoft Defender, Identity Protection, PIM, Zero Trust
+- [ ] Phase 23 - Active Directory Backup and Recovery
+- [ ] Phase 24 - FSMO Role Transfer
+- [ ] Phase 25 - SV1 Decommission, Entra Cloud Sync evaluation, single Windows Server 2022 DC
+
+### Optional
+
+- [ ] Core Windows Services (DHCP, advanced DNS, WSUS)
+
+### Ongoing
+
+- [ ] PowerShell automation (`/scripts` folder)
+- [ ] Network and IP plan, troubleshooting index, Skills Demonstrated table
 
 <br>
