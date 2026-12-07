@@ -700,7 +700,7 @@ After remediation, Password Writeback functioned successfully.
 </details>
 
 <details>
-<summary><strong># Phase 09 - Configure OU-Based Synchronization Scope</strong></summary>
+<summary><strong>Phase 09 - Configure OU-Based Synchronization Scope</strong></summary>
 
 
 ## Objective
