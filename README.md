@@ -1,36 +1,55 @@
-# Home Lab - Active Directory + Microsoft Entra ID Hybrid
-## 1. Visual Architecture
+# Home Lab: Active Directory + Microsoft Entra ID Hybrid Identity
 
-        Microsoft Entra ID
-                        Cloud Tenant
-                             │
-                             │
-      Password Hash Sync (PHS) + Hybrid Entra Join
-                             │
-                             ▼
-                 Microsoft Entra Connect
-                            (VS2)
-                             │
-                             ▼
-               On-Premises Active Directory
-                             │
-              ┌──────────────┴──────────────┐
-              │                             │
-              ▼                             ▼
+A hybrid identity lab that connects on-premises Active Directory to Microsoft Entra ID. I built it in phases, and each phase has a step-by-step record with screenshots as evidence and a log of the problems I hit and how I fixed them.
 
-      SV1 (Windows Server 2016)    VS2 (Windows Server 2022)
-           DC + DNS + FSMO          DC + GC + Entra Connect
+## About this lab
 
-                ◄─── Replication ───►
+I'm an IT Technician and Systems Administrator with 10+ years of experience running Windows environments (200+ workstations, AD, DNS, DHCP, GPO, virtualization, backup, PowerShell automation, L2/L3 support).
 
-                            
+I built this lab to take that on-premises experience into hybrid cloud identity. It covers syncing users to Microsoft Entra ID, Hybrid Join, Conditional Access, passwordless MFA and Self-Service Password Reset with writeback. It is also my hands-on preparation for **AZ-104: Microsoft Azure Administrator**.
 
-                   USER1 (Windows 11)
-                      Domain Joined
-                      Hybrid Joined
-                  
-                      
-Fully functional hybrid identity lab.
+**Certifications**
+- Microsoft Certified: Azure Fundamentals (AZ-900)
+- Microsoft Applied Skills: Administer Active Directory Domain Services
+- Microsoft Applied Skills: Get Started with Azure Management Tasks
+- AZ-104: Microsoft Azure Administrator (in progress)
+
+**Connect:** [LinkedIn](https://www.linkedin.com/in/rainier-isambert-2318021aa)
+
+## Skills demonstrated
+
+| Area | What I did in this lab | Phase |
+|------|------------------------|-------|
+| Active Directory | Built a 2-DC domain (Server 2016 + 2022), DNS, OU design, UPN suffix migration | 1, 3, 9 |
+| AD health | Checked replication and FSMO with `dcdiag`, `repadmin`, `netdom` | 2, 8 |
+| Hybrid identity | Entra Connect Sync with Password Hash Sync, OU-based sync scope | 4, 9 |
+| Device identity | Hybrid Microsoft Entra Join of a Windows 11 client | 5 |
+| Authentication | Authentication Methods Policy, Microsoft Authenticator, Temporary Access Pass, FIDO2, number matching, passwordless phone sign-in | 6 |
+| Zero Trust access | Conditional Access: MFA for all users, block legacy auth, admin MFA, require a hybrid joined device, break glass account, Report-only testing | 7 |
+| Self-service | SSPR with Password Writeback to on-prem AD, checked in the audit logs | 8 |
+| Troubleshooting | Fixed `error_missing_device`, `SSPR_0011` and `SSPR_0029` (AdminSDHolder / `adminCount`) | 5, 8 |
+| Automation | PowerShell: `ADSync` cmdlets, `Set-ADUser`, sync cycles | 4, 5, 8 |
+
+## Architecture
+
+```text
+                Microsoft Entra ID (cloud tenant)
+                              │
+         Password Hash Sync + Password Writeback + Hybrid Join
+                              │
+                   Microsoft Entra Connect (VS2)
+                              │
+                 On-premises Active Directory
+                 mercedesrainier.com (CloudSync OU in scope)
+                              │
+            ┌─────────────────┴─────────────────┐
+            │                                   │
+  SV1 (Windows Server 2016)  ◄─ replication ─►  VS2 (Windows Server 2022)
+  DC + DNS + FSMO                               DC + GC + Entra Connect
+                              │
+                    USER1 (Windows 11)
+                 Domain joined + Hybrid joined
+```
 
 ## Infrastructure
 
@@ -38,13 +57,26 @@ Fully functional hybrid identity lab.
 |--------|----|------|----|
 | SV1 | Windows Server 2016 | Domain Controller, DNS, FSMO | 192.168.0.10 |
 | VS2 | Windows Server 2022 | Domain Controller, Global Catalog, Entra Connect | 192.168.0.3 |
-| USER1 | Windows 11 | Hybrid Microsoft Entra Joined | - |
+| USER1 | Windows 11 | Domain joined, Hybrid Microsoft Entra joined | DHCP |
 
 **Domain:** mercedesrainier.com  
 **NetBIOS:** MERCEDESRAINIER  
-**Tenant:** [Redacted].onmicrosoft.com
+**Tenant:** [Redacted].onmicrosoft.com  
+**Hypervisor:** Oracle VirtualBox  
+**Licensing:** Microsoft 365 E5
 
----
+## Troubleshooting index
+
+| Phase | Symptom | Root cause | Fix |
+|-------|---------|-----------|-----|
+| 5 | Hybrid Join fails with `error_missing_device` | The computer's OU (`Workstations`) was outside the Entra Connect sync scope | Added the OU to scope, ran `Start-ADSyncSyncCycle -PolicyType Initial` |
+| 8 | `SSPR_0011`: no password reset policy | The SSPR policy and licensing were not in place | Assigned an M365 E5 license, verified the methods and the SSPR config |
+| 8 | `SSPR_0029`: on-prem config not set up | The user still had `adminCount = 1` and ACL inheritance turned off (AdminSDHolder), so the sync account couldn't write the password | Cleared `adminCount`, restored inheritance, verified MSOL permissions, ran a delta sync |
+
+## Lab phases
+
+Click a phase to see its steps and evidence.
+
 
 <details>
 <summary><strong>Phase 1 – Active Directory + DNS</strong></summary>
@@ -502,7 +534,7 @@ Configured password reset requirements.
 
 ### Screenshot
 
-![SSPR Methods](screenshots/SSPR-Methods.png.png)
+![SSPR Methods](screenshots/SSPR-Methods.png)
 
 ---
 
@@ -880,10 +912,10 @@ The synchronization service reports a healthy status with no active alerts, and 
 
 Phase 10 - Group Based Access
 
-⏳ GG-IT-Admins, GG-HelpDesk, GG-AzureUsers
-⏳ Synchronize groups through CloudSync\Groups
-⏳ Group-based permissions and licensing
-⏳ Joiner / Mover / Leaver lifecycle
+- ⏳ Groups: GG-IT-Admins, GG-HelpDesk, GG-AzureUsers
+- ⏳ Synchronize groups through `CloudSync\Groups`
+- ⏳ Group-based permissions and licensing
+- ⏳ Joiner / Mover / Leaver lifecycle, automated with PowerShell
 
 <br>
 
@@ -912,6 +944,7 @@ Phase 10 - Group Based Access
 ### Ongoing
 
 - [ ] PowerShell automation (`/scripts` folder)
-- [ ] Network and IP plan, troubleshooting index, Skills Demonstrated table
+- [ ] Network and IP plan
+- [x] Troubleshooting index and Skills Demonstrated table (see the top of this page)
 
 <br>
